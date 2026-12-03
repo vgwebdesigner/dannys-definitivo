@@ -1239,8 +1239,6 @@ main > section.s-dark:last-of-type {
 .map-consent p{margin:0;font-size:.9rem;max-width:42ch}
 .map-consent-links{font-size:.75rem}
 .map-consent-links a{color:var(--cipria-ink);text-decoration:underline}
-section.s:has(.reviews-unverified),
-.reviews-unverified{display:none!important}
 
 /* ── A11Y ── */
 .skip-link{

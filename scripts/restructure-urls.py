@@ -219,10 +219,6 @@ def convert_bg_photos(html: str) -> str:
     )
 
 
-def hide_reviews(html: str) -> str:
-    return html.replace('class="reviews-grid"', 'class="reviews-grid reviews-unverified" hidden')
-
-
 def maps_consent(html: str) -> str:
     html = html.replace('iframe class="map-embed" src=', 'iframe class="map-embed" data-map-src=')
     return html
@@ -510,7 +506,6 @@ def process_page(src_rel: str, dest: str):
     prefix = asset_prefix(dest)
     html = maps_consent(html)
     html = convert_bg_photos(html)
-    html = hide_reviews(html)
     html = rewrite_assets(html, prefix)
     html = rewrite_hrefs(html, src_rel, dest)
     html = rewrite_seo(html, dest)
