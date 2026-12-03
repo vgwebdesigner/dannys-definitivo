@@ -2,7 +2,7 @@
   "name": "Danny's Dancestudio",
   "short_name": "Danny's",
   "description": "Pole Dance, funktionelles Training und Chair Dance in Bruneck.",
-  "start_url": "./index.html",
+  "start_url": "./de/",
   "display": "standalone",
   "background_color": "#F5EAE8",
   "theme_color": "#7A3F32",
