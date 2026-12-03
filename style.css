@@ -171,11 +171,8 @@ strong{font-weight:500;color:var(--black)}
 }
 .hero-editorial-word em{color:var(--gold);font-style:italic}
 .hero-right .ph{
-  height:100%;min-height:500px;
-  transform:scale(1.06);
-  transition:transform 6s ease;
+  height:100%;min-height:0;
 }
-.hero-right .ph.zoomed{transform:scale(1)}
 .hero-eyebrow{
   font-family:'Montserrat',sans-serif;
   font-size:.62rem;font-weight:600;
@@ -205,10 +202,17 @@ strong{font-weight:500;color:var(--black)}
   background:linear-gradient(to bottom,transparent,var(--cipria));
 }
 @media(max-width:768px){
-  .hero{grid-template-columns:1fr;grid-template-rows:55vh auto}
+  .hero{grid-template-columns:1fr;grid-template-rows:auto auto}
   .hero-left{padding:3rem 5vw 3.5rem;justify-content:flex-end}
   .hero-right{order:-1}
-  .hero-right .ph{height:55vh;min-height:0}
+  .hero-right .ph{
+    width:min(100%, calc(100svh * 2 / 3));
+    height:auto;
+    min-height:0;
+    max-height:100svh;
+    aspect-ratio:2/3;
+    margin-inline:auto;
+  }
   .hero-editorial{min-height:42vh;padding:3rem 8vw}
 }
 
@@ -355,8 +359,8 @@ strong{font-weight:500;color:var(--black)}
 .ph-sq{aspect-ratio:1/1}
 .ph-wide{aspect-ratio:16/9}
 .ph-port{aspect-ratio:2/3}
-.ph-hero{height:100%;min-height:480px}
-.ph-full{height:55vw;max-height:640px}
+.ph-hero{height:100%;min-height:0}
+.ph-full{height:auto;aspect-ratio:2/3;max-height:none}
 
 /* ── GOLD SEPARATOR ── */
 .gold-sep{
@@ -543,8 +547,10 @@ strong{font-weight:500;color:var(--black)}
 
 /* ── FULL PHOTO BAND ── */
 .photo-band{
-  height:55vw;max-height:620px;
+  height:auto;max-height:none;
+  aspect-ratio:2/3;
   overflow:hidden;position:relative;
+  background:#111;
 }
 .photo-band .ph{height:100%;transition:transform 8s ease}
 .photo-band:hover .ph{transform:scale(1.03)}
@@ -827,18 +833,6 @@ strong{font-weight:500;color:var(--black)}
   background-position:center center;
   background-repeat:no-repeat;
 }
-/* Hero photo: zoom out leggermente per effetto cinematico */
-.hero-right .ph{
-  background-position:center 20%;
-}
-/* Foto portrait: privilegia la parte alta */
-.ph-tall,.ph-port{
-  background-position:center 15%;
-}
-/* Foto full band */
-.ph-full{
-  background-position:center 40%;
-}
 /* Overlay scuro sulle foto usate con testo sopra */
 .photo-band .ph{
   filter:brightness(.75);
@@ -1009,10 +1003,11 @@ main > section.s-dark:last-of-type {
 .quote-luxury {
   padding: 3.5rem 5vw;
 }
-/* Photo band compatta */
+/* Photo band: proporzione verticale 2/3 */
 .photo-band {
-  height: 40vw;
-  max-height: 480px;
+  height: auto;
+  max-height: none;
+  aspect-ratio: 2/3;
 }
 /* Stats compatte */
 .stats-row {
@@ -1439,4 +1434,116 @@ button:focus-visible,
   .path-rail,.path-rail.path-3{grid-template-columns:1fr}
   .path-rail::before{display:none}
   .path-item{padding:1.2rem 0;border-top:1px solid var(--line-dark)}
+}
+
+/* ── FOTO: contenitori 2/3, img riempie senza tagli accidentali ── */
+.ph-shot{
+  position:relative;
+  overflow:hidden;
+  background-color:#111;
+  background-image:none !important;
+  padding:0;
+  aspect-ratio:2/3;
+}
+.ph-shot > img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center center;
+}
+.ph-shot[data-shot="split"] > img,
+.ph-shot[data-shot="invert"] > img,
+.ph-shot[data-shot="duo-invert"] > img{
+  object-fit:contain;
+}
+
+.hero-right{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#111;
+}
+.hero-right .ph-shot{
+  width:100%;
+  height:auto;
+  min-height:0;
+  max-height:100%;
+  aspect-ratio:2/3;
+}
+.hero-right .ph-shot > img{
+  object-fit:contain;
+}
+
+.two-col:has(.ph),
+.two-col-wide:has(.ph),
+.two-col-narrow:has(.ph){
+  align-items:start;
+}
+.two-col > .ph,
+.two-col-wide > .ph,
+.two-col-narrow > .ph,
+.two-col .ph,
+.two-col-wide .ph,
+.two-col-narrow .ph{
+  flex:none;
+  width:100%;
+  height:auto;
+  min-height:0;
+  max-height:none;
+  aspect-ratio:2/3;
+}
+.ph-tall,
+.ph-port{
+  aspect-ratio:2/3;
+}
+
+.photo-band .ph,
+.photo-band:hover .ph,
+.photo-band .ph.zoomed{
+  transform:none;
+  height:100%;
+  aspect-ratio:auto;
+}
+.photo-band .ph-shot > img{
+  object-fit:contain;
+}
+
+.blog-card .ph{aspect-ratio:2/3;min-height:0;height:auto}
+.blog-featured .ph{aspect-ratio:2/3;min-height:0;height:auto}
+.article-hero-ph{aspect-ratio:2/3;min-height:0;height:auto}
+
+.ph[style*="pole-duo-invert"]{background-position:center 64% !important;background-size:contain !important}
+.ph[style*="pole-handstand"]{background-position:center 42% !important}
+.ph[style*="daniela-pole"]{background-position:center 16% !important}
+.ph[style*="expressive-boots"]{background-position:center 55% !important}
+.ph[style*="pole-duo.jpg"]{background-position:center 30% !important}
+
+@media(min-width:769px){
+  .hero-right .ph-shot{
+    width:auto;
+    height:100%;
+    max-width:100%;
+    aspect-ratio:2/3;
+  }
+  .photo-band,
+  .ph-full{
+    aspect-ratio:auto;
+    height:min(85svh,780px);
+    width:100%;
+  }
+}
+@media(max-width:768px){
+  .hero{grid-template-rows:auto auto}
+  .hero-right .ph,
+  .hero-right .ph-hero,
+  .hero-right .ph-shot{
+    width:min(100%, calc(100svh * 2 / 3));
+    height:auto;
+    min-height:0;
+    max-height:100svh;
+    aspect-ratio:2/3;
+    margin-inline:auto;
+  }
 }
